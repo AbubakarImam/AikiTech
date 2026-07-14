@@ -91,7 +91,7 @@ export async function POST(request: NextRequest) {
           <div style="margin: 4px 0;"><strong>Status:</strong> Processing</div>
         </div>
 
-        <p style="font-size: 12px; color: #a1a1aa; line-height: 1.5;">If you need to make changes to your request before we call, please reply directly to this email or contact us at <a href="mailto:info@aikitechlabs.com" style="color: #f59e0b; text-decoration: none;">info@aikitechlabs.com</a> citing your Intake ID.</p>
+        <p style="font-size: 12px; color: #a1a1aa; line-height: 1.5;">If you need to make changes to your request before we call, please reply directly to this email or contact us at <a href="mailto:contact@aikitechlabs.com" style="color: #f59e0b; text-decoration: none;">info@aikitechlabs.com</a> citing your Intake ID.</p>
         
         <div style="margin-top: 30px; font-size: 10px; color: #71717a; border-top: 1px solid #27272a; padding-top: 15px; text-align: center;">
           Thank you for choosing AikiTech Labs.<br/>
