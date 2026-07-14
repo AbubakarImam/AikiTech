@@ -28,6 +28,7 @@ export function ContactForm() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<"idle" | "loading" | "success">("idle");
   const [ackId, setAckId] = useState("");
+  const [submitError, setSubmitError] = useState("");
 
   const validate = (): boolean => {
     const tempErrors: FormErrors = {};
@@ -52,17 +53,35 @@ export function ContactForm() {
     return Object.keys(tempErrors).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
 
     setStatus("loading");
+    setSubmitError("");
 
-    // Simulate secure compliance verification roundtrip
-    setTimeout(() => {
-      setAckId(`AT-INTAKE-${Math.floor(100000 + Math.random() * 900000)}`);
-      setStatus("success");
-    }, 2000);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        setAckId(data.ackId);
+        setStatus("success");
+      } else {
+        setSubmitError(data.error || "Failed to transmit intake details. Please try again.");
+        setStatus("idle");
+      }
+    } catch (err) {
+      setSubmitError("Network error. Please check your connection and try again.");
+      setStatus("idle");
+    }
   };
 
   return (
@@ -154,6 +173,7 @@ export function ContactForm() {
                   <button
                     onClick={() => {
                       setFormData({ name: "", email: "", scope: "", brief: "" });
+                      setSubmitError("");
                       setStatus("idle");
                     }}
                     className="mt-8 inline-flex items-center justify-center rounded border border-zinc-800 bg-zinc-950 px-5 py-2 font-mono text-[10px] sm:text-xs text-zinc-300 hover:text-white hover:border-amber-500 hover:bg-zinc-900 transition-all cursor-pointer"
@@ -261,6 +281,13 @@ export function ContactForm() {
                       </p>
                     )}
                   </div>
+
+                  {submitError && (
+                    <div className="font-mono text-[10px] sm:text-xs text-red-500 flex items-start gap-2 p-3.5 rounded border border-red-500/20 bg-red-500/5">
+                      <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5" />
+                      <span>{submitError}</span>
+                    </div>
+                  )}
 
                   {/* Transmit Button */}
                   <button
