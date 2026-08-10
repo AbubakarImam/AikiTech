@@ -1,16 +1,36 @@
 "use client";
 
-import React, { useRef, useEffect } from "react";
+import React, { useRef, useEffect, useState } from "react";
+import { useReducedMotion } from "motion/react";
 
 interface ScrollCanvasProps {
   images: HTMLImageElement[];
   containerRef: React.RefObject<HTMLElement | null>;
 }
 
+const MOBILE_QUERY = "(max-width: 767px)";
+
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== "undefined" && window.matchMedia(MOBILE_QUERY).matches
+  );
+
+  useEffect(() => {
+    const mql = window.matchMedia(MOBILE_QUERY);
+    const handleChange = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    mql.addEventListener("change", handleChange);
+    return () => mql.removeEventListener("change", handleChange);
+  }, []);
+
+  return isMobile;
+}
+
 export function ScrollCanvas({ images, containerRef }: ScrollCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animationFrameIdRef = useRef<number | null>(null);
   const lastIndexRef = useRef<number>(-1);
+  const prefersReducedMotion = useReducedMotion();
+  const isMobile = useIsMobile();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -23,7 +43,7 @@ export function ScrollCanvas({ images, containerRef }: ScrollCanvasProps) {
       const frameCount = images.length;
       const rawIndex = Math.floor(progress * (frameCount - 1));
       const activeIndex = Math.max(0, Math.min(frameCount - 1, rawIndex));
-      
+
       const img = images[activeIndex];
       if (!img) return;
 
@@ -51,10 +71,10 @@ export function ScrollCanvas({ images, containerRef }: ScrollCanvasProps) {
       const iw = img.naturalWidth || img.width;
       const ih = img.naturalHeight || img.height;
       const ratio = Math.min(width / iw, height / ih);
-      
+
       const nw = iw * ratio;
       const nh = ih * ratio;
-      
+
       const cx = (width - nw) / 2;
       const cy = (height - nh) / 2;
 
@@ -64,11 +84,20 @@ export function ScrollCanvas({ images, containerRef }: ScrollCanvasProps) {
       lastIndexRef.current = activeIndex;
     };
 
+    // Mobile and reduced-motion both get a single static frame — no
+    // scroll-driven scrub, which also removes the extra scroll runway need.
+    if (isMobile || prefersReducedMotion) {
+      drawFrame(0.4);
+      const handleResize = () => drawFrame(0.4);
+      window.addEventListener("resize", handleResize, { passive: true });
+      return () => window.removeEventListener("resize", handleResize);
+    }
+
     const handleScroll = () => {
       if (!containerRef.current) return;
       const rect = containerRef.current.getBoundingClientRect();
       const viewportHeight = typeof window !== "undefined" ? window.innerHeight : 800;
-      
+
       const totalScrollable = rect.height - viewportHeight;
       const scrolled = -rect.top;
       const progress = Math.max(0, Math.min(1, scrolled / totalScrollable));
@@ -82,7 +111,7 @@ export function ScrollCanvas({ images, containerRef }: ScrollCanvasProps) {
     // Attach passive scroll listener for high performance
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleScroll, { passive: true });
-    
+
     // Draw initial frame
     handleScroll();
 
@@ -93,12 +122,12 @@ export function ScrollCanvas({ images, containerRef }: ScrollCanvasProps) {
         cancelAnimationFrame(animationFrameIdRef.current);
       }
     };
-  }, [images, containerRef]);
+  }, [images, containerRef, prefersReducedMotion, isMobile]);
 
   return (
     <div className="relative w-full h-full flex items-center justify-center">
-      <canvas 
-        ref={canvasRef} 
+      <canvas
+        ref={canvasRef}
         className="w-full h-full block max-w-full max-h-full"
       />
     </div>

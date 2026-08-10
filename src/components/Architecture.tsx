@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Cpu, Lock, Zap, RefreshCw } from "lucide-react";
+import { Reveal, RevealItem } from "./Reveal";
 
 export function Architecture() {
   const pillars = [
@@ -28,35 +29,39 @@ export function Architecture() {
   ];
 
   return (
-    <section 
-      id="architecture" 
-      className="relative py-24 bg-zinc-950 border-t border-zinc-900 overflow-hidden"
+    <section
+      id="architecture"
+      className="relative py-16 md:py-24 bg-zinc-950 border-t border-zinc-900 overflow-hidden"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
-        
+
         {/* Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex mb-4">
+        <Reveal className="text-center mb-16">
+          <RevealItem className="inline-flex mb-4">
             <span className="font-mono text-[10px] sm:text-xs uppercase tracking-widest text-amber-500 bg-amber-500/10 px-2.5 py-1 rounded border border-amber-500/20 select-none">
-              [05 // PILLARS OF ARCHITECTURE]
+              How We Work
             </span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            How We Build Web Systems
-          </h2>
-          <p className="mt-4 text-zinc-400 font-light text-xs sm:text-sm leading-relaxed max-w-2xl mx-auto">
-            We follow strict engineering principles to make sure your custom website or network installation is fast, safe, and stays online.
-          </p>
-        </div>
+          </RevealItem>
+          <RevealItem>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              How We Build Web Systems
+            </h2>
+          </RevealItem>
+          <RevealItem>
+            <p className="mt-4 text-zinc-400 font-light text-xs sm:text-sm leading-relaxed max-w-2xl mx-auto">
+              We follow strict engineering principles to make sure your custom website or network installation is fast, safe, and stays online.
+            </p>
+          </RevealItem>
+        </Reveal>
 
         {/* Pillars Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {pillars.map((pillar, index) => {
+        <Reveal className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {pillars.map((pillar) => {
             const Icon = pillar.icon;
             return (
-              <div 
-                key={pillar.title} 
-                className="border-l border-zinc-900 hover:border-amber-500/40 pl-6 py-2 transition-all duration-300 group"
+              <RevealItem
+                key={pillar.title}
+                className="border-l border-zinc-900 hover:border-amber-500/40 pl-6 py-2 transition-colors duration-300 group"
               >
                 <div className="p-2 rounded bg-zinc-900/40 border border-zinc-900 text-zinc-550 group-hover:text-amber-500 group-hover:border-zinc-800 transition-colors inline-block mb-4">
                   <Icon className="h-5 w-5" />
@@ -65,10 +70,10 @@ export function Architecture() {
                 <p className="text-zinc-400 font-light text-xs leading-relaxed">
                   {pillar.description}
                 </p>
-              </div>
+              </RevealItem>
             );
           })}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

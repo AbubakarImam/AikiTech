@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { MotionProvider } from "@/components/MotionProvider";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -64,7 +65,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="bg-zinc-950 text-zinc-100 antialiased min-h-screen">
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );
