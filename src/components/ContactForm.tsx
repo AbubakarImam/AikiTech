@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 import { ShieldAlert, ShieldCheck, Globe, Loader2, CheckCircle2 } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
+import { Reveal, RevealItem } from "./Reveal";
 
 type FormState = {
   name: string;
@@ -41,7 +43,7 @@ export function ContactForm() {
       tempErrors.email = "Please provide a valid business email.";
     }
     if (!formData.scope) {
-      tempErrors.scope = "Please select an architecture scope.";
+      tempErrors.scope = "Please select what you need help with.";
     }
     if (!formData.brief.trim()) {
       tempErrors.brief = "Project brief description is required.";
@@ -75,100 +77,98 @@ export function ContactForm() {
         setAckId(data.ackId);
         setStatus("success");
       } else {
-        setSubmitError(data.error || "Failed to transmit intake details. Please try again.");
+        setSubmitError(data.error || "Something went wrong sending your message. Please try again.");
         setStatus("idle");
       }
-    } catch (err) {
+    } catch {
       setSubmitError("Network error. Please check your connection and try again.");
       setStatus("idle");
     }
   };
 
   return (
-    <section 
-      id="contact" 
-      className="relative py-24 bg-zinc-950 border-t border-zinc-900 overflow-hidden"
+    <section
+      id="contact"
+      className="relative py-16 md:py-24 bg-zinc-950 border-t border-zinc-900 overflow-hidden"
     >
       <div className="absolute inset-0 tech-grid-bg opacity-10 pointer-events-none" />
-      
+
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          
-          {/* Left Panel: Compliance & Session telemetry */}
-          <div className="lg:col-span-5 flex flex-col justify-center">
-            <div className="inline-flex mb-4">
-              <span className="font-mono text-[10px] sm:text-xs uppercase tracking-widest text-amber-500 bg-amber-500/10 px-2.5 py-1 rounded border border-amber-500/20 select-none">
-                [04 // PROJECT INTAKE]
-              </span>
-            </div>
-            <h2 className="text-3xl font-extrabold text-white tracking-tight mb-4">
-              Secure Project Intake & Consultations
-            </h2>
-            <p className="text-zinc-400 font-light text-xs sm:text-sm leading-relaxed mb-8">
-              Establish a direct contact link. We design solutions for local business growth (stores, bakeries), secure administrative portals, office networks, and government contracts, ensuring compliance with local regulations.
-            </p>
 
-            {/* Compliance widgets */}
-            <div className="space-y-4">
-              
-              {/* Regional info */}
+          {/* Left Panel: intro & reassurance */}
+          <Reveal className="lg:col-span-5 flex flex-col justify-center">
+            <RevealItem className="inline-flex mb-4">
+              <span className="font-mono text-[10px] sm:text-xs uppercase tracking-widest text-amber-500 bg-amber-500/10 px-2.5 py-1 rounded border border-amber-500/20 select-none">
+                Get In Touch
+              </span>
+            </RevealItem>
+            <RevealItem>
+              <h2 className="text-3xl font-extrabold text-white tracking-tight mb-4">
+                Let&apos;s Talk About Your Project
+              </h2>
+            </RevealItem>
+            <RevealItem>
+              <p className="text-zinc-400 font-light text-xs sm:text-sm leading-relaxed mb-8">
+                Tell us what you&apos;re trying to build — an online store, a booking or records system, office networking, or a full custom platform — and we&apos;ll get back to you with next steps.
+              </p>
+            </RevealItem>
+
+            {/* Reassurance widgets */}
+            <RevealItem className="space-y-4">
+
+              {/* Local info */}
               <div className="flex items-start gap-4 p-4 rounded border border-zinc-900 bg-zinc-900/10 backdrop-blur-sm">
                 <Globe className="h-5 w-5 text-amber-500 shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-sm font-semibold text-white">Local Integration & Operations</h4>
+                  <h4 className="text-sm font-semibold text-white">Built for local businesses</h4>
                   <p className="text-xs text-zinc-400 font-light mt-1 leading-relaxed">
-                    Deploying public cloud structures, EMR frameworks, and physical networks aligned with local NITDA regulations and NDPA data protection acts.
+                    From bakeries and shops to schools, hospitals, and government offices — we build with local payments, data rules, and operations in mind.
                   </p>
                 </div>
               </div>
 
-              {/* Encryption state display */}
-              <div className="p-4 rounded border border-zinc-900 bg-zinc-950 font-mono text-xs text-zinc-550">
-                <div className="flex items-center justify-between border-b border-zinc-900 pb-2 mb-3">
-                  <span className="text-[9px] text-zinc-400 tracking-wider">INTAKE SESSION STATUS</span>
-                  <div className="flex items-center gap-1.5 text-emerald-500">
-                    <ShieldCheck className="h-4 w-4" />
-                    <span className="text-[9px] font-bold">VERIFIED</span>
-                  </div>
-                </div>
-                <div className="space-y-1.5 text-[9px] sm:text-[10px]">
-                  <div className="flex justify-between">
-                    <span>CIPHER METHOD:</span>
-                    <span className="text-white font-semibold">AES_256_GCM // TLS 1.3</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>NITDA COMPLIANCE:</span>
-                    <span className="text-emerald-400 font-semibold">VERIFIED / READY</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>DATA RESIDENCY:</span>
-                    <span className="text-white font-semibold">Local (WA-01 Instance)</span>
-                  </div>
+              {/* Trust note */}
+              <div className="flex items-start gap-4 p-4 rounded border border-zinc-900 bg-zinc-900/10 backdrop-blur-sm">
+                <ShieldCheck className="h-5 w-5 text-emerald-500 shrink-0 mt-0.5" />
+                <div>
+                  <h4 className="text-sm font-semibold text-white">Your details are secure</h4>
+                  <p className="text-xs text-zinc-400 font-light mt-1 leading-relaxed">
+                    Your information is sent securely and only used to follow up on your project — we typically reply within one business day.
+                  </p>
                 </div>
               </div>
 
-            </div>
-          </div>
+            </RevealItem>
+          </Reveal>
 
           {/* Right Panel: Form Fields */}
-          <div className="lg:col-span-7">
-            <div className="rounded-lg border border-zinc-900 bg-zinc-900/10 p-6 sm:p-8 backdrop-blur-sm relative">
+          <Reveal className="lg:col-span-7">
+            <RevealItem className="rounded-lg border border-zinc-900 bg-zinc-900/10 p-6 sm:p-8 backdrop-blur-sm relative overflow-hidden">
+              <AnimatePresence mode="wait">
               {status === "success" ? (
-                <div className="flex flex-col items-center justify-center text-center py-10">
-                  <CheckCircle2 className="h-12 w-12 text-emerald-500 mb-4 animate-bounce" />
-                  <h3 className="text-xl font-bold text-white mb-2">Secure Intake Success</h3>
-                  <p className="text-zinc-400 font-light text-xs sm:text-sm max-w-md mb-6 leading-relaxed">
-                    Your project details have been parsed and logged. A systems architect will call or email you shortly to discuss your custom project.
+                <motion.div
+                  key="success"
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                  className="flex flex-col items-center justify-center text-center py-10"
+                >
+                  <motion.div
+                    initial={{ scale: 0.5, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ type: "spring", stiffness: 300, damping: 18, delay: 0.1 }}
+                  >
+                    <CheckCircle2 className="h-12 w-12 text-emerald-500 mb-4" />
+                  </motion.div>
+                  <h3 className="text-xl font-bold text-white mb-2">Message Sent</h3>
+                  <p className="text-zinc-400 font-light text-xs sm:text-sm max-w-md mb-2 leading-relaxed">
+                    Thanks for reaching out. We&apos;ve got your project details and will follow up by phone or email shortly.
                   </p>
-                  
-                  {/* Console acknowledgement */}
-                  <div className="w-full text-left font-mono text-xs border border-zinc-900 bg-zinc-950 p-4 rounded text-zinc-400 max-w-md">
-                    <div className="text-[9px] text-zinc-555 mb-2">// DIRECT SERVER ACKNOWLEDGEMENT</div>
-                    <div>ARCH-ID: {ackId}</div>
-                    <div>STATUS: INTAKE COMPLETED</div>
-                    <div>COMPLIANCE AUDIT: REGISTERED</div>
-                    <div className="text-emerald-500 mt-2">SYSTEM: ENCRYPTED LINK STANDBY...</div>
-                  </div>
+                  <p className="text-zinc-550 font-mono text-[10px] mb-6">
+                    Reference: {ackId}
+                  </p>
 
                   <button
                     onClick={() => {
@@ -176,13 +176,20 @@ export function ContactForm() {
                       setSubmitError("");
                       setStatus("idle");
                     }}
-                    className="mt-8 inline-flex items-center justify-center rounded border border-zinc-800 bg-zinc-950 px-5 py-2 font-mono text-[10px] sm:text-xs text-zinc-300 hover:text-white hover:border-amber-500 hover:bg-zinc-900 transition-all cursor-pointer"
+                    className="inline-flex items-center justify-center rounded border border-zinc-800 bg-zinc-950 px-5 py-2 font-mono text-[10px] sm:text-xs text-zinc-300 hover:text-white hover:border-amber-500 hover:bg-zinc-900 transition-all cursor-pointer"
                   >
-                    Reset Intake Console
+                    Send Another Message
                   </button>
-                </div>
+                </motion.div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <motion.form
+                  key="form"
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                  onSubmit={handleSubmit}
+                  className="space-y-6">
                   
                   {/* Full Name */}
                   <div>
@@ -233,7 +240,7 @@ export function ContactForm() {
                   {/* Scope Selection */}
                   <div>
                     <label htmlFor="scope" className="block font-mono text-[10px] sm:text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">
-                      Project Scope & Contract Type
+                      What Do You Need?
                     </label>
                     <select
                       id="scope"
@@ -243,13 +250,13 @@ export function ContactForm() {
                         errors.scope ? "border-red-500/50 focus:border-red-500 focus:ring-red-500/20" : "border-zinc-800 focus:border-amber-500 focus:ring-amber-500/20"
                       } px-4 py-3 text-xs sm:text-sm text-white focus:outline-none focus:ring-1 transition-all`}
                     >
-                      <option value="" className="text-zinc-600">Select consultation scope...</option>
-                      <option value="ecommerce">E-Commerce Platforms & Online Ordering</option>
-                      <option value="custom-saas">Real Estate, Hospital EMR, or School Systems</option>
-                      <option value="automation">Workflow Automation (n8n, Zapier & API hooks)</option>
-                      <option value="networking">Office Structural Networking & Design</option>
-                      <option value="government">Government Tenders & Regulatory Audits</option>
-                      <option value="heavy-backend">Heavy Gateway & .NET Core Backend Systems</option>
+                      <option value="" className="text-zinc-600">Choose an option...</option>
+                      <option value="ecommerce">Online Store / E-Commerce</option>
+                      <option value="custom-saas">Records or Portal System (school, clinic, real estate)</option>
+                      <option value="automation">Automating My Business Workflow</option>
+                      <option value="networking">Office Networking & Setup</option>
+                      <option value="government">Government or Enterprise Project</option>
+                      <option value="heavy-backend">Custom Backend / API System</option>
                     </select>
                     {errors.scope && (
                       <p className="mt-1.5 font-mono text-[9px] sm:text-[10px] text-red-500 flex items-center gap-1.5">
@@ -262,7 +269,7 @@ export function ContactForm() {
                   {/* Project Brief */}
                   <div>
                     <label htmlFor="brief" className="block font-mono text-[10px] sm:text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">
-                      Project Brief / Tender Details
+                      Tell Us About Your Project
                     </label>
                     <textarea
                       id="brief"
@@ -290,26 +297,30 @@ export function ContactForm() {
                   )}
 
                   {/* Transmit Button */}
-                  <button
+                  <motion.button
                     id="submit-intake"
                     type="submit"
                     disabled={status === "loading"}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded bg-amber-500 px-6 py-3.5 font-mono text-xs sm:text-sm font-bold text-zinc-950 hover:bg-amber-400 hover:shadow-[0_0_20px_rgba(245,158,11,0.25)] active:bg-amber-600 disabled:opacity-50 disabled:pointer-events-none transition-all duration-300 cursor-pointer"
+                    whileHover={{ scale: 1.01 }}
+                    whileTap={{ scale: 0.98 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                    className="w-full inline-flex items-center justify-center gap-2 rounded bg-amber-500 px-6 py-3.5 font-mono text-xs sm:text-sm font-bold text-zinc-950 hover:bg-amber-400 hover:shadow-[0_0_20px_rgba(245,158,11,0.25)] active:bg-amber-600 disabled:opacity-50 disabled:pointer-events-none transition-colors duration-300 cursor-pointer"
                   >
                     {status === "loading" ? (
                       <>
                         <Loader2 className="h-4 w-4 animate-spin" />
-                        <span>TRANSMITTING DETAILS...</span>
+                        <span>Sending...</span>
                       </>
                     ) : (
-                      <span>TRANSMIT INTAKE BRIEF</span>
+                      <span>Send Message</span>
                     )}
-                  </button>
+                  </motion.button>
 
-                </form>
+                </motion.form>
               )}
-            </div>
-          </div>
+              </AnimatePresence>
+            </RevealItem>
+          </Reveal>
 
         </div>
       </div>

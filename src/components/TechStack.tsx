@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import { Cpu, Terminal, Layers, Activity, Cloud, Database, Send, Workflow, Lock, Layout, Palette, Cable, Share2 } from "lucide-react";
+import { Cpu, Terminal, Layers, Cloud, Database, Workflow, Layout, Palette, Cable, Share2 } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
+import { Reveal, RevealItem } from "./Reveal";
 
 type TechItem = {
   name: string;
@@ -150,108 +152,101 @@ export function TechStack() {
   };
 
   return (
-    <section 
-      id="techstack" 
-      className="relative py-24 bg-zinc-950 border-t border-zinc-900 overflow-hidden"
+    <section
+      id="techstack"
+      className="relative py-16 md:py-24 bg-zinc-950 border-t border-zinc-900 overflow-hidden"
     >
       {/* Grid Design Overlay */}
       <div className="absolute inset-0 tech-grid-bg opacity-10 pointer-events-none" />
-      
+
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
-        
+
         {/* Header Block */}
-        <div className="text-center mb-16">
-          <div className="inline-flex mb-4">
+        <Reveal className="text-center mb-16">
+          <RevealItem className="inline-flex mb-4">
             <span className="font-mono text-[10px] sm:text-xs uppercase tracking-widest text-amber-500 bg-amber-500/10 px-2.5 py-1 rounded border border-amber-500/20 select-none">
-              [03 // TECH STACK MATRIX]
+              Tech Stack
             </span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Our Interactive Tech Stack Showcase
-          </h2>
-          <p className="mt-4 text-zinc-400 font-light text-xs sm:text-sm leading-relaxed max-w-2xl mx-auto">
-            We use a curated collection of backend engines, frontend frameworks, graphic assets, automation runtimes, and physical network nodes, selected for performance and scale.
-          </p>
-        </div>
+          </RevealItem>
+          <RevealItem>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              Our Interactive Tech Stack Showcase
+            </h2>
+          </RevealItem>
+          <RevealItem>
+            <p className="mt-4 text-zinc-400 font-light text-xs sm:text-sm leading-relaxed max-w-2xl mx-auto">
+              We use a curated collection of backend engines, frontend frameworks, graphic assets, automation runtimes, and physical network nodes, selected for performance and scale.
+            </p>
+          </RevealItem>
+        </Reveal>
 
         {/* Tab Toggles */}
         <div className="flex justify-center mb-12">
           <div className="inline-flex flex-wrap md:flex-nowrap justify-center gap-1 rounded-lg border border-zinc-900 bg-zinc-950 p-1 font-mono text-[10px] sm:text-xs select-none">
-            <button
-              onClick={() => setActiveTab("backend")}
-              className={`rounded px-4 py-2 font-semibold transition-all duration-300 cursor-pointer ${
-                activeTab === "backend" 
-                  ? "bg-amber-500 text-zinc-950 shadow-[0_0_15px_rgba(245,158,11,0.25)]" 
-                  : "text-zinc-400 hover:text-white"
-              }`}
-            >
-              Core Backends
-            </button>
-            <button
-              onClick={() => setActiveTab("frontend")}
-              className={`rounded px-4 py-2 font-semibold transition-all duration-300 cursor-pointer ${
-                activeTab === "frontend" 
-                  ? "bg-amber-500 text-zinc-950 shadow-[0_0_15px_rgba(245,158,11,0.25)]" 
-                  : "text-zinc-400 hover:text-white"
-              }`}
-            >
-              Frontend & Design
-            </button>
-            <button
-              onClick={() => setActiveTab("automation")}
-              className={`rounded px-4 py-2 font-semibold transition-all duration-300 cursor-pointer ${
-                activeTab === "automation" 
-                  ? "bg-amber-500 text-zinc-950 shadow-[0_0_15px_rgba(245,158,11,0.25)]" 
-                  : "text-zinc-400 hover:text-white"
-              }`}
-            >
-              Automation & CI
-            </button>
-            <button
-              onClick={() => setActiveTab("infrastructure")}
-              className={`rounded px-4 py-2 font-semibold transition-all duration-300 cursor-pointer ${
-                activeTab === "infrastructure" 
-                  ? "bg-amber-500 text-zinc-950 shadow-[0_0_15px_rgba(245,158,11,0.25)]" 
-                  : "text-zinc-400 hover:text-white"
-              }`}
-            >
-              Cloud & Networking
-            </button>
+            {(
+              [
+                ["backend", "Core Backends"],
+                ["frontend", "Frontend & Design"],
+                ["automation", "Automation & CI"],
+                ["infrastructure", "Cloud & Networking"],
+              ] as [Category, string][]
+            ).map(([key, label]) => (
+              <button
+                key={key}
+                onClick={() => setActiveTab(key)}
+                className={`relative rounded px-4 py-2 font-semibold cursor-pointer ${
+                  activeTab === key ? "text-zinc-950" : "text-zinc-400 hover:text-white transition-colors duration-300"
+                }`}
+              >
+                {activeTab === key && (
+                  <motion.span
+                    layoutId="tab-pill"
+                    transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                    className="absolute inset-0 bg-amber-500 rounded shadow-[0_0_15px_rgba(245,158,11,0.25)]"
+                  />
+                )}
+                <span className="relative">{label}</span>
+              </button>
+            ))}
           </div>
         </div>
 
         {/* Interactive Badges Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {getTechList().map((tech, index) => {
-            const Icon = tech.icon;
-            return (
-              <div 
-                key={tech.name}
-                className="group relative rounded border border-zinc-900 bg-zinc-900/10 p-6 hover:bg-zinc-900/25 hover:border-zinc-800 transition-all duration-300 flex flex-col justify-between"
-              >
-                {/* Visual numbering accent */}
-                <div className="absolute top-4 right-4 font-mono text-[9px] text-zinc-850 select-none group-hover:text-zinc-700 transition-colors">
-                  // 0{index + 1}
-                </div>
-
-                <div>
-                  <div className="flex items-center gap-2 mb-4">
-                    <Icon className="h-4 w-4 text-amber-500" />
-                    <span className="font-mono text-[9px] text-zinc-550 uppercase tracking-wider">{tech.badge}</span>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeTab}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+          >
+            {getTechList().map((tech) => {
+              const Icon = tech.icon;
+              return (
+                <div
+                  key={tech.name}
+                  className="group relative rounded border border-zinc-900 bg-zinc-900/10 p-6 hover:bg-zinc-900/25 hover:border-zinc-800 transition-colors duration-300 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center gap-2 mb-4">
+                      <Icon className="h-4 w-4 text-amber-500" />
+                      <span className="font-mono text-[9px] text-zinc-550 uppercase tracking-wider">{tech.badge}</span>
+                    </div>
+                    <h3 className="text-base sm:text-lg font-bold text-white mb-2">{tech.name}</h3>
+                    <p className="text-zinc-400 font-light text-xs leading-relaxed mb-6">
+                      {tech.description}
+                    </p>
                   </div>
-                  <h3 className="text-base sm:text-lg font-bold text-white mb-2">{tech.name}</h3>
-                  <p className="text-zinc-400 font-light text-xs leading-relaxed mb-6">
-                    {tech.description}
-                  </p>
-                </div>
 
-                <div className="border-t border-zinc-900/60 pt-4 mt-auto font-mono text-[10px] text-amber-500/80 group-hover:text-amber-500 transition-colors">
-                  {tech.metric}
+                  <div className="border-t border-zinc-900/60 pt-4 mt-auto font-mono text-[10px] text-amber-500/80 group-hover:text-amber-500 transition-colors">
+                    {tech.metric}
+                  </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </motion.div>
+        </AnimatePresence>
 
       </div>
     </section>

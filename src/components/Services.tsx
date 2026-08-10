@@ -1,40 +1,45 @@
 "use client";
 
 import React from "react";
-import { Server, Search, CheckCircle, Network, ShoppingCart, Activity, ShieldCheck, ArrowRight, Workflow, LayoutTemplate, Cable } from "lucide-react";
+import { ShoppingCart, Activity, ArrowRight, Workflow, Cable } from "lucide-react";
+import { Reveal, RevealItem } from "./Reveal";
 
 export function Services() {
   return (
-    <section 
-      id="services" 
-      className="relative py-24 bg-zinc-950 border-t border-zinc-900 overflow-hidden"
+    <section
+      id="services"
+      className="relative py-16 md:py-24 bg-zinc-950 border-t border-zinc-900 overflow-hidden"
     >
       {/* Background patterns */}
       <div className="absolute inset-0 tech-grid-bg opacity-15 pointer-events-none" />
       <div className="absolute top-1/4 left-1/4 w-[400px] h-[400px] rounded-full bg-amber-500/5 blur-[120px] pointer-events-none" />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
-        
+
         {/* Section Header */}
-        <div className="mb-16 md:w-2/3">
-          <div className="inline-flex mb-4">
+        <Reveal className="mb-16 md:w-2/3">
+          <RevealItem className="inline-flex mb-4">
             <span className="font-mono text-[10px] sm:text-xs uppercase tracking-widest text-amber-500 bg-amber-500/10 px-2.5 py-1 rounded border border-amber-500/20 select-none">
-              [02 // CORE SERVICES]
+              CORE SERVICES
             </span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Digital Platforms, Automations & IT Infrastructure
-          </h2>
-          <p className="mt-4 text-zinc-400 font-light text-sm sm:text-base leading-relaxed">
-            We build the systems that run your business. From custom online stores that handle local card payments to structural office networking and operations automation, we make technology work for you.
-          </p>
-        </div>
+          </RevealItem>
+          <RevealItem>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              Digital Platforms, Automations & IT Infrastructure
+            </h2>
+          </RevealItem>
+          <RevealItem>
+            <p className="mt-4 text-zinc-400 font-light text-sm sm:text-base leading-relaxed">
+              We build the systems that run your business. From custom online stores that handle local card payments to structural office networking and operations automation, we make technology work for you.
+            </p>
+          </RevealItem>
+        </Reveal>
 
         {/* Bento Grid Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-6 gap-6">
-          
+        <Reveal className="grid grid-cols-1 md:grid-cols-6 gap-6">
+
           {/* Card 1: Custom E-Commerce & Business Portals (Col Span 3) */}
-          <div className="md:col-span-3 group relative rounded-lg border border-zinc-900 bg-zinc-900/10 p-6 md:p-8 hover:bg-zinc-900/30 hover:border-zinc-800 transition-all duration-300 flex flex-col justify-between overflow-hidden">
+          <RevealItem className="md:col-span-3 group relative rounded-lg border border-zinc-900 bg-zinc-900/10 p-6 md:p-8 hover:bg-zinc-900/30 hover:border-zinc-800 transition-all duration-300 flex flex-col justify-between overflow-hidden">
             <div className="absolute -top-20 -right-20 w-40 h-40 rounded-full bg-amber-500/5 blur-3xl group-hover:bg-amber-500/10 transition-colors pointer-events-none" />
             <div>
               <div className="flex items-center gap-3 mb-6">
@@ -78,10 +83,10 @@ export function Services() {
               <span>EXPLORE BUSINESS PORTAL OPTIONS</span>
               <ArrowRight className="h-3 w-3 group-hover:translate-x-1 transition-transform" />
             </div>
-          </div>
+          </RevealItem>
 
           {/* Card 2: Operations & Admin Systems - EMRs & Schools (Col Span 3) */}
-          <div className="md:col-span-3 group relative rounded-lg border border-zinc-900 bg-zinc-900/10 p-6 md:p-8 hover:bg-zinc-900/30 hover:border-zinc-800 transition-all duration-300 flex flex-col justify-between overflow-hidden">
+          <RevealItem className="md:col-span-3 group relative rounded-lg border border-zinc-900 bg-zinc-900/10 p-6 md:p-8 hover:bg-zinc-900/30 hover:border-zinc-800 transition-all duration-300 flex flex-col justify-between overflow-hidden">
             <div className="absolute -top-20 -right-20 w-40 h-40 rounded-full bg-amber-500/5 blur-3xl pointer-events-none" />
             <div>
               <div className="flex items-center gap-3 mb-6">
@@ -112,10 +117,10 @@ export function Services() {
               <span>EXPLORE PORTAL PLATFORMS</span>
               <ArrowRight className="h-3 w-3 group-hover:translate-x-1 transition-transform" />
             </div>
-          </div>
+          </RevealItem>
 
           {/* Card 3: Physical Building IT Infrastructure & Cabling (Col Span 3) */}
-          <div className="md:col-span-3 group relative rounded-lg border border-zinc-900 bg-zinc-900/10 p-6 md:p-8 hover:bg-zinc-900/30 hover:border-zinc-800 transition-all duration-300 flex flex-col justify-between overflow-hidden">
+          <RevealItem className="md:col-span-3 group relative rounded-lg border border-zinc-900 bg-zinc-900/10 p-6 md:p-8 hover:bg-zinc-900/30 hover:border-zinc-800 transition-all duration-300 flex flex-col justify-between overflow-hidden">
             <div>
               <div className="flex items-center gap-3 mb-6">
                 <div className="p-2 rounded bg-zinc-950 border border-zinc-850 text-amber-500">
@@ -145,10 +150,10 @@ export function Services() {
               <span>VIEW INFRASTRUCTURE SPECS</span>
               <ArrowRight className="h-3 w-3 group-hover:translate-x-1 transition-transform" />
             </div>
-          </div>
+          </RevealItem>
 
           {/* Card 4: Workflow Automation (n8n/Zapier) & Graphic Design (Col Span 3) */}
-          <div className="md:col-span-3 group relative rounded-lg border border-zinc-900 bg-zinc-900/10 p-6 md:p-8 hover:bg-zinc-900/30 hover:border-zinc-800 transition-all duration-300 flex flex-col justify-between overflow-hidden">
+          <RevealItem className="md:col-span-3 group relative rounded-lg border border-zinc-900 bg-zinc-900/10 p-6 md:p-8 hover:bg-zinc-900/30 hover:border-zinc-800 transition-all duration-300 flex flex-col justify-between overflow-hidden">
             <div>
               <div className="flex items-center gap-3 mb-6">
                 <div className="p-2 rounded bg-zinc-950 border border-zinc-850 text-amber-500">
@@ -172,10 +177,10 @@ export function Services() {
               <span>COMMISSION AN AUTOMATION</span>
               <ArrowRight className="h-3 w-3 group-hover:translate-x-1 transition-transform" />
             </div>
-          </div>
+          </RevealItem>
 
           {/* Card 5: Enterprise Systems Engineering & Government Audits (Col Span 6) */}
-          <div className="md:col-span-6 group relative rounded-lg border border-zinc-900 bg-zinc-900/10 p-6 md:p-8 hover:bg-zinc-900/30 hover:border-zinc-800 transition-all duration-300 overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+          <RevealItem className="md:col-span-6 group relative rounded-lg border border-zinc-900 bg-zinc-900/10 p-6 md:p-8 hover:bg-zinc-900/30 hover:border-zinc-800 transition-all duration-300 overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-amber-500/5 blur-3xl pointer-events-none" />
             <div className="max-w-xl">
               <div className="flex items-center gap-2 mb-3">
@@ -202,9 +207,9 @@ export function Services() {
                 <span className="text-emerald-500 font-bold">99.999% SLA verified</span>
               </div>
             </div>
-          </div>
+          </RevealItem>
 
-        </div>
+        </Reveal>
       </div>
     </section>
   );
