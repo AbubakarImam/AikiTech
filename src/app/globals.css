@@ -58,3 +58,21 @@ body {
 .animate-pulse-slow {
   animation: pulse-slow 8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
+
+/* Turn off motion on phones and for users who prefer reduced motion.
+   Keeps the site snappy on slow devices and networks. */
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  /* Keep the loading spinner so users still see that a form is sending */
+  .animate-spin {
+    animation: spin 1s linear infinite !important;
+  }
+}

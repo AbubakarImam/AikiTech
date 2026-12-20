@@ -1,23 +1,11 @@
-"use client";
-
-import React, { useRef } from "react";
-import { ScrollCanvas } from "./ScrollCanvas";
+import Image from "next/image";
 import { ChevronRight, ShieldCheck } from "lucide-react";
+import heroImage from "../../public/assets/hero.jpg";
 
-interface HeroProps {
-  images: HTMLImageElement[];
-}
-
-export function Hero({ images }: HeroProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-
+export function Hero() {
   return (
-    <section 
-      ref={containerRef} 
-      className="relative h-[140vh] sm:h-[180vh] md:h-[220vh] w-full bg-zinc-950"
-    >
-      {/* Sticky Inner Frame */}
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-center">
+    <section className="relative w-full bg-zinc-950">
+      <div className="relative min-h-screen w-full overflow-hidden flex flex-col justify-center">
         {/* Subtle Tech Grid Accent */}
         <div className="absolute inset-0 tech-grid-bg opacity-30 z-0 pointer-events-none" />
         
@@ -78,11 +66,18 @@ export function Hero({ images }: HeroProps) {
             </div>
           </div>
 
-          {/* Right Column: Animating Motherboard Canvas */}
+          {/* Right Column: Static motherboard image */}
           <div className="w-full md:w-[48%] h-[35vh] md:h-[70vh] flex items-center justify-center order-1 md:order-2 relative mt-4 md:mt-0">
             {/* Bottom-fading vignette overlay for mobile views */}
             <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-zinc-950 pointer-events-none z-10 md:hidden" />
-            <ScrollCanvas images={images} containerRef={containerRef} />
+            <Image
+              src={heroImage}
+              alt="AikiTech circuit board"
+              preload
+              placeholder="blur"
+              sizes="(min-width: 768px) 48vw, 100vw"
+              className="w-full h-full object-contain"
+            />
           </div>
         </div>
       </div>
